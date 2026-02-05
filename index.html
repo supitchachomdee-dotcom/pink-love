@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>For You 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffd1dc,#ff9a9e);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+.container{
+    background:rgba(255,255,255,0.18);
+    backdrop-filter:blur(18px);
+    padding:30px;
+    border-radius:28px;
+    text-align:center;
+    width:90%;
+    max-width:420px;
+    box-shadow:0 30px 60px rgba(0,0,0,.35);
+}
+h1{
+    font-size:26px;
+    margin-bottom:15px;
+}
+#loveText{
+    font-size:16px;
+    line-height:1.8;
+    white-space:pre-line;
+    min-height:260px;
+    text-shadow:0 0 18px rgba(255,255,255,.4);
+}
+button{
+    margin-top:16px;
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#e75480;
+    font-size:15px;
+    cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+}
+.end{
+    display:none;
+    animation:fade 2s ease forwards;
+}
+@keyframes fade{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+/* GALLERY */
+#gallery{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    backdrop-filter:blur(10px);
+    z-index:300;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+}
+#gallery img{
+    width:85%;
+    max-width:420px;
+    border-radius:25px;
+    box-shadow:0 0 50px rgba(255,182,193,.9);
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="bgm" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="main">
+    <h1>ถึงคนพิเศษของเรา 💖</h1>
+
+    <button onclick="playSong()">เปิดเพลง 🎵</button>
+
+    <p id="loveText"></p>
+
+    <button onclick="openGallery()">ดูรูปของเรา 💞</button>
+</div>
+
+<div class="container end" id="end">
+    <h1>I Love You</h1>
+    <p>
+ไม่ใช่แค่วันนี้  
+แต่ทุกวันต่อจากนี้  
+เราจะรักเธอ  
+ให้ดีที่สุดเท่าที่คนคนหนึ่งจะทำได้ 💖
+    </p>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery">
+    <img id="galleryImg">
+    <button onclick="closeGallery()">ปิด</button>
+</div>
+
+<script>
+/* MUSIC */
+function playSong(){
+    document.getElementById("bgm").play();
+}
+
+/* TEXT */
+const text =
+"เราไม่รู้หรอกว่าอนาคตจะเป็นยังไง  
+แต่เรารู้แค่ว่า…  
+ทุกวันที่มีเธออยู่ข้าง ๆ  
+มันคือวันที่เรามีความสุขที่สุดในชีวิต  
+
+ขอบคุณที่ไม่เคยทิ้งกัน  
+ขอบคุณที่อดทนกับเราในวันที่เราไม่ดีพอ  
+ถ้าวันไหนเธอเหนื่อย  
+ขอให้รู้ไว้ว่า…  
+เราจะเป็นที่พักให้เธอเสมอ  
+
+รักเธอมากนะ  
+มากพอที่จะเลือกเธอ  
+ซ้ำแล้วซ้ำอีก  
+ทุกวัน 💖";
+
+let i=0;
+const speed=110;
+function typeLove(){
+    if(i<text.length){
+        document.getElementById("loveText").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typeLove,speed);
+    }else{
+        setTimeout(()=>{
+            document.getElementById("main").style.display="none";
+            document.getElementById("end").style.display="block";
+        },2000);
+    }
+}
+typeLove();
+
+/* GALLERY */
+let gIndex=0;
+const gImages=[
+    "img/love1.jpg",
+    "img/love2.jpg",
+    "img/love3.jpg",
+    "img/love4.jpg",
+    "img/love5.jpg"
+];
+let slide;
+function openGallery(){
+    document.getElementById("gallery").style.display="flex";
+    document.getElementById("galleryImg").src=gImages[gIndex];
+    slide=setInterval(()=>{
+        gIndex=(gIndex+1)%gImages.length;
+        document.getElementById("galleryImg").src=gImages[gIndex];
+    },2500);
+}
+function closeGallery(){
+    document.getElementById("gallery").style.display="none";
+    clearInterval(slide);
+}
+</script>
+
+</body>
+</html>
